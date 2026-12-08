@@ -5,6 +5,32 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
 
+  /* Tema: kaydedilmiş tercih / sistem karanlık modu, her sayfada geçiş düğmesi */
+  (function () {
+    var saved = localStorage.getItem('ani-theme');
+    var theme = saved ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    doc.documentElement.setAttribute('data-theme', theme);
+
+    var nav = $('.nav-actions'), ref = $('#bg');
+    if (nav && ref) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-toggle';
+      btn.innerHTML = theme === 'dark'
+        ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 8v4M12 16v4M8 12h4M16 12h4M5.64 5.64l1.41 1.41M16.95 16.95l1.41 1.41M18.36 5.64l-1.41 1.41M7.05 16.95l-1.41 1.41"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Aydınlık temaya geç' : 'Karanlık temaya geç');
+      nav.insertBefore(btn, ref);
+
+      btn.addEventListener('click', function () {
+        var next = doc.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        doc.documentElement.setAttribute('data-theme', next);
+        btn.setAttribute('aria-label', next === 'dark' ? 'Aydınlık temaya geç' : 'Karanlık temaya geç');
+        localStorage.setItem('ani-theme', next);
+      });
+    }
+  })();
+
   /* Mobil menü: #bg açar/kapatır #mobile-menu (.open sınıfı) */
   var bg = $('#bg'), mn = $('#mobile-menu');
   if (bg && mn) {

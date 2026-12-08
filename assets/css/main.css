@@ -140,6 +140,34 @@ h4 { font-size: 1rem; font-weight: 500; }
   box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
 }
 .btn-outline:hover { border-color: var(--line); background: var(--raised); }
+
+/* ---- whatsapp düğmeleri ---- */
+.nav-wa,
+.btn[href*="wa.me"]:not(.btn-outline) {
+  background: #15803d;
+  color: #ffffff;
+  border-color: transparent;
+}
+.nav-wa:hover,
+.btn[href*="wa.me"]:not(.btn-outline):hover {
+  background: #166534;
+}
+.btn.btn-outline[href*="wa.me"] {
+  border-color: rgba(21, 128, 61, 0.45);
+  color: #15803d;
+}
+.btn.btn-outline[href*="wa.me"]:hover {
+  background: rgba(21, 128, 61, 0.10);
+  border-color: #15803d;
+}
+[data-theme="dark"] .btn.btn-outline[href*="wa.me"] {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+}
+[data-theme="dark"] .btn.btn-outline[href*="wa.me"]:hover {
+  background: rgba(21, 128, 61, 0.10);
+  border-color: #4ade80;
+}
 .btn-sm { height: 36px; padding: 0 14px; font-size: 0.8125rem; }
 .btn-lg { height: 52px; padding: 0 24px; font-size: 1rem; }
 .btn-full { width: 100%; }
